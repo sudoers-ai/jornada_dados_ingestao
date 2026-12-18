@@ -13,3 +13,9 @@ e bate com o da loja.
 1. Rode: `make rodar f=chamados/j2.py`
 2. Olhe como o preço foi gravado, conserte o chamados/j2.py e rode de novo.
 3. Confira: `make conferir c=j2`
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Engenheiro de Dados  Tudo sobre Tipagem de Dados](https://www.youtube.com/shorts/pyyE-6BX-rw) — corte rápido
+<!-- videos:fim -->

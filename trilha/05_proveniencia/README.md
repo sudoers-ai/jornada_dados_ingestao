@@ -48,6 +48,12 @@ que, abrindo as urls coletadas, a loja devolve a página original. Travou?
 * [ ] Completei `coleta/etapa5_proveniencia.py` e rodei `make coletar e=5`
 * [ ] `make conferir e=5`: **Etapa 5 concluída**
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [A importância do versionamento de dados](https://www.youtube.com/shorts/kWVAAT_fgEs) — corte rápido
+<!-- videos:fim -->
+
 ---
 
 # ➡️ Continue em [trilha/06_incremental/README.md](../06_incremental/README.md)

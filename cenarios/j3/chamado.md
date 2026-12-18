@@ -13,3 +13,9 @@ com a da loja.
 1. Rode: `make rodar f=chamados/j3.py`
 2. Veja por que a categoria vem vazia, conserte o chamados/j3.py e rode de novo.
 3. Confira: `make conferir c=j3`
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Dado não estruturado também tem valor](https://www.youtube.com/shorts/xqwtyWzLCPk) — corte rápido
+<!-- videos:fim -->

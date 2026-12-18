@@ -91,6 +91,36 @@ Esta disciplina é toda em Python. Se você está começando, o canal tem o
 [Curso Python para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3kGMyVbxtoaioFqmJd4mgHP) (opcional). A coleta em si —
 HTTP, APIs, crawling — você aprende aqui, pela trilha.
 
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos que ajudam no dia a dia da coleta.
+
+**O que faz um engenheiro de dados**
+
+- [O que REALMENTE fazem os Engenheiros de Dados](https://www.youtube.com/shorts/YoMq30qhiK8)
+- [Não confunda Data Science com Data Engineering](https://www.youtube.com/shorts/Vi6kzSpgGiU)
+
+**Coleta e pipelines**
+
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak)
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas mais longas, para quem quer ir além da trilha.
+
+**Ingestao na industria**
+
+- [Databricks Ingestion - MLOps](https://www.youtube.com/watch?v=3pznlvdPDis)
+
+**Onde os dados coletados vao parar**
+
+- [Curso Data Lake para engenheiro de Dados](https://www.youtube.com/watch?v=mqGvqTOYmkI)
+<!-- videos:fim aprofundar -->
+
 ## Ajuda
 
 * [docs/checklist.md](docs/checklist.md) — a lista para não se perder

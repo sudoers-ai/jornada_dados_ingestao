@@ -14,3 +14,9 @@ e sem deixar nenhum de fora, com os campos certos.
 1. Rode e veja quantos vieram: `make rodar f=chamados/j1.py`
 2. Conserte o chamados/j1.py e rode de novo.
 3. Confira: `make conferir c=j1`
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->
