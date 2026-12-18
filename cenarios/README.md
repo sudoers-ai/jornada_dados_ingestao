@@ -31,15 +31,15 @@ O motor é `liga/cenarios.py` (Python, no container do coletor), o mesmo desenho
 
 | | O chamado | Quem pediu |
 |---|---|---|
-| 🟢 j1 | "Faltam produtos na coleta" | Marina, do Catálogo |
-| 🟢 j2 | "O painel de preços parou de somar" | Rui, de BI |
-| 🟢 j3 | "A categoria veio em branco" | Marina, do Catálogo |
-| 🟡 p1 | "Todos os preços vieram zerados" | Rui, de BI |
-| 🟡 p2 | "A página mudou e os preços sumiram" | Marina, do Catálogo |
-| 🟡 p3 | "O reajuste de hoje não apareceu no painel" | Rui, de BI |
-| 🔴 s1 | "O parceiro bloqueou o nosso robô" | Marina, do Catálogo |
-| 🔴 s2 | "A coleta da madrugada está insustentável" | Rui, de BI |
-| 🔴 s3 | "A página mudou de novo, e ninguém viu" | Renata, da Diretoria |
+| 🟢 j1 | "Faltam produtos na coleta" | Gabriela, de Governança |
+| 🟢 j2 | "O painel de preços parou de somar" | Bianca, de Dados & BI |
+| 🟢 j3 | "A categoria veio em branco" | Gabriela, de Governança |
+| 🟡 p1 | "Todos os preços vieram zerados" | Bianca, de Dados & BI |
+| 🟡 p2 | "A página mudou e os preços sumiram" | Gabriela, de Governança |
+| 🟡 p3 | "O reajuste de hoje não apareceu no painel" | Bianca, de Dados & BI |
+| 🔴 s1 | "O parceiro bloqueou o nosso robô" | Gabriela, de Governança |
+| 🔴 s2 | "A coleta da madrugada está insustentável" | Bianca, de Dados & BI |
+| 🔴 s3 | "A página mudou de novo, e ninguém viu" | Teresa, diretora de Operações |
 
 Os nove chamados estão prontos, no mesmo formato. Cada um é uma pasta `cenarios/<c>/` com os quatro arquivos
 acima e três dicas. O Júnior pede o conserto; o Pleno pede o diagnóstico; o Sênior pede uma decisão e um

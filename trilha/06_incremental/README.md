@@ -54,6 +54,12 @@ você atualizou **só** o que mudou. Travou? `make gabarito e=6`.
 * [ ] `make conferir e=6`: **Etapa 6 concluída**
 * [ ] `make status` mostra **6 de 6**
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [ETL ou ELT? A escolha certa faz diferença!](https://www.youtube.com/shorts/mx1U1QcI9pk) — corte rápido
+<!-- videos:fim -->
+
 ---
 
 # 🏁 Trilha completa!

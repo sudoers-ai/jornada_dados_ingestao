@@ -21,6 +21,7 @@ from liga.gabarito import aplicar          # noqa: E402
 
 
 def main():
+    so_reprova = "--so-reprova" in sys.argv
     if os.path.isfile(DB):
         os.remove(DB)
     for n, nome, *_ in ETAPAS:
@@ -28,9 +29,15 @@ def main():
             print("%s❌ a prova da etapa %d passa antes de coletar qualquer coisa%s" % (R, n, F))
             return 1
         print("%s· a etapa %d reprova sem coleta (como esperado)%s" % (C, n, F))
+        if so_reprova:
+            continue
         if not aplicar(n, conferir_depois=True):
             print("%s❌ a etapa %d nao passou com o coletor de referencia%s" % (R, n, F))
             return 1
+    if so_reprova:
+        print()
+        print("%s✅ todas as %d etapas reprovam sem coleta%s" % (V, len(ETAPAS), F))
+        return 0
     print()
     return 0 if conferiu(None, silencioso=False) else 1
 

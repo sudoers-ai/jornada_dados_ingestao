@@ -1,6 +1,6 @@
 # A página mudou e os preços sumiram
 
-**De:** Marina, do time de Catálogo
+**De:** Gabriela, de Governança
 
 > A loja migrou para um layout novo (as páginas em /v2) e pedimos para o coletor
 > passar a ler de lá. Deu certo para quase tudo, mas uns 12 produtos vieram com

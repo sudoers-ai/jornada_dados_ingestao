@@ -10,6 +10,17 @@ SHELL := /bin/bash
 DC    := docker compose
 PY    := $(DC) exec -T coletor python
 
+# as pecas comuns da familia (imagens + momento): instalar, atualizar,
+# restaurar-momento, conferir-momento, liga-momento-instalado.
+# Esta disciplina NAO tem banco: o momento (os 200 produtos) vem imutavel
+# na imagem liga-base e a loja so le. Por isso o "banco" do liga.mk aponta
+# para o servico loja, e o momento e lido/conferido por loja.momento.
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_VOLUME_BANCO  := momento
+LIGA_CMD_MOMENTO   := $(DC) exec -T loja python -m loja.momento qual
+LIGA_CMD_CONFERIR  := $(DC) exec -T loja python -m loja.momento conferir
+include liga.mk
+
 # os containers rodam com o seu usuario (os arquivos que voce salvar ficam seus)
 export UID := $(shell id -u)
 export GID := $(shell id -g)
@@ -18,9 +29,10 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_LOJA
 
-.PHONY: ajuda verificar subir status derruba limpar logs consertar diagnostico \
+.PHONY: ajuda verificar instalar subir status derruba limpar logs consertar diagnostico \
         enderecos conferir progresso gabarito coletar rodar recomecar \
-        cenario dica cenarios testar-trilha testar-cenarios testar-docs
+        cenario dica cenarios testar-trilha testar-cenarios testar-docs \
+        testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -35,7 +47,6 @@ verificar:   ## confere Docker, porta e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
 subir:       ## sobe a loja falsa e o coletor
-	$(DC) build
 	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
@@ -119,5 +130,28 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(PY) tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
 
-testar-docs: ## (manutencao) confere links internos, comandos make e etapas da documentacao
+testar-docs: ## (manutencao) sentinela da familia + videos + links, comandos make e etapas da documentacao
+	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@$(MAKE) --no-print-directory conferir-videos
+
+# -------------------------------------------------------- provas (publico/privado)
+testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@[ "$$CI" = "true" ] || [ "$$SIM" = "1" ] || { \
+	  echo ""; \
+	  echo "  Este teste apaga a sua coleta (dados/coleta.db)."; \
+	  echo "  Para rodar mesmo assim: SIM=1 make testar-sem-solucao"; \
+	  echo ""; exit 1; }
+	@$(MAKE) --no-print-directory subir
+	@bash scripts/esperar.sh
+	@$(PY) tests/testar_trilha.py --so-reprova
+	@$(PY) tests/testar_cenarios.py
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as erradas reprovam (SOLUCOES=<pasta>)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
+	@bash scripts/esperar.sh
+	@$(PY) tests/testar_trilha.py
+	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
+	@$(PY) tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r

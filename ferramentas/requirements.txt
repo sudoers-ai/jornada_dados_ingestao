@@ -1,3 +1,0 @@
-# As ferramentas da coleta. O aluno nao instala nada na maquina.
-requests==2.32.3
-beautifulsoup4==4.12.3

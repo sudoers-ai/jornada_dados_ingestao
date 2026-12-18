@@ -19,22 +19,31 @@ de verdade nem acessa a internet durante a trilha.
 | **loja** | uma loja falsa (páginas HTML e uma API), determinística e local |
 | **coletor** | onde você roda os seus coletores em Python (requests + BeautifulSoup) |
 
-A loja é **determinística** (semente fixa): os produtos, os preços e as mudanças
-são os mesmos em qualquer máquina. É isso que faz a conferência ser por números
-exatos.
+A loja é **determinística**: os 200 produtos vêm do **momento** congelado da Liga
+(o universo da Liga Sudoers, o mesmo de todas as disciplinas) e os preços e as
+mudanças são os mesmos em qualquer máquina. É isso que faz a conferência ser por
+números exatos. A loja só lê o momento; nunca o altera.
 
-## Começando
+## Instalar
 
 > **No Windows?** Primeiro o guia [docs/windows.md](docs/windows.md) (WSL2). O
 > resto é igual.
 
+Você não instala nada na máquina além do **Docker**. As ferramentas (Python,
+requests, BeautifulSoup) e o catálogo da loja vêm prontos nas imagens da Jornada,
+travadas em `liga.versao`.
+
 ```bash
 make verificar     # confere Docker, porta e memória
+make instalar      # baixa as imagens da Jornada (uma vez)
 make subir         # sobe a loja e o coletor
 make status        # onde eu parei?
 ```
 
 A loja abre em **http://localhost:9360**. Depois, siga a trilha, etapa por etapa.
+
+**Requisitos:** Docker; cerca de **2 GB de disco** (imagens + catálogo) e **1 GB
+de memória** livre. A coleta é leve: dois contêineres pequenos.
 
 ## A trilha
 
@@ -81,6 +90,44 @@ make conferir c=j1       # resolveu?
 Esta disciplina é toda em Python. Se você está começando, o canal tem o
 [Curso Python para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3kGMyVbxtoaioFqmJd4mgHP) (opcional). A coleta em si —
 HTTP, APIs, crawling — você aprende aqui, pela trilha.
+
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos que ajudam no dia a dia da coleta.
+
+**O que faz um engenheiro de dados**
+
+- [O que REALMENTE fazem os Engenheiros de Dados](https://www.youtube.com/shorts/YoMq30qhiK8)
+- [Não confunda Data Science com Data Engineering](https://www.youtube.com/shorts/Vi6kzSpgGiU)
+
+**Coleta e pipelines**
+
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak)
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas e artigos mais longos, para quem quer ir além da trilha.
+
+**Ingestão na indústria**
+
+- [Databricks Ingestion - MLOps](https://www.youtube.com/watch?v=3pznlvdPDis)
+
+**Onde os dados coletados vão parar**
+
+- [Curso Data Lake para engenheiro de Dados](https://www.youtube.com/watch?v=mqGvqTOYmkI)
+
+**Protocolos da conexão**
+
+- [Capítulo 2: As Rotas do Comércio e os Protocolos da Conexão](https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac) — artigo
+
+**A cadeia produtiva dos dados**
+
+- [Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital](https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705) — artigo
+<!-- videos:fim aprofundar -->
 
 ## Ajuda
 

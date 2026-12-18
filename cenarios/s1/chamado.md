@@ -1,6 +1,6 @@
 # O parceiro bloqueou o nosso robô
 
-**De:** Marina, do time de Catálogo
+**De:** Gabriela, de Governança
 
 > O pessoal do parceiro reclamou: o nosso robô disparou pedidos rápido demais e
 > eles passaram a recusar (erro 429). A coleta do catálogo deles voltou faltando

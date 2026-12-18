@@ -1,6 +1,6 @@
 # A página mudou de novo, e ninguém viu
 
-**De:** Renata, da Diretoria
+**De:** Teresa, diretora de Operações
 
 > Mês passado a loja mexeu no layout de algumas páginas, o coletor gravou preço 0
 > nelas e o dado errado chegou aqui na diretoria sem ninguém perceber. Não quero
