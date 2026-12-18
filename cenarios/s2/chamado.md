@@ -1,6 +1,6 @@
 # A coleta da madrugada está insustentável
 
-**De:** Rui, de BI
+**De:** Bianca, de Dados & BI
 
 > A carga que monta o catálogo todo dia de madrugada está demorando cada vez mais:
 > ela abre a ficha de cada um dos produtos, um por um. São centenas de pedidos à

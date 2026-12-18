@@ -1,6 +1,6 @@
 # A categoria veio em branco
 
-**De:** Marina, do time de Catálogo
+**De:** Gabriela, de Governança
 
 > Na última coleta, a coluna de categoria ficou toda vazia. Sem ela não dá para
 > agrupar os produtos. O script é o chamados/j3.py.

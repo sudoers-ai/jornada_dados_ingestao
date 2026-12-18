@@ -1,6 +1,6 @@
 # Faltam produtos na coleta
 
-**De:** Marina, do time de Catálogo
+**De:** Gabriela, de Governança
 
 > O robô que copia o catálogo da loja para o nosso lake está trazendo menos
 > produtos do que a loja tem. O painel de preços ficou com buracos. O script é o

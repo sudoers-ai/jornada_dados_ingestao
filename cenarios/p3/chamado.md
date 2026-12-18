@@ -1,6 +1,6 @@
 # O reajuste de hoje não apareceu no painel
 
-**De:** Rui, de BI
+**De:** Bianca, de Dados & BI
 
 > Hoje de manhã vários produtos tiveram reajuste de preço, mas o painel ainda
 > mostra o valor de ontem para eles. Os outros estão certos. A carga que monta o

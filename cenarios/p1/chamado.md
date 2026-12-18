@@ -1,6 +1,6 @@
 # Todos os preços vieram zerados
 
-**De:** Rui, de BI
+**De:** Bianca, de Dados & BI
 
 > O painel amanheceu com todos os preços em R$ 0,00 - e os nomes e as categorias
 > também sumiram. A coleta "rodou sem erro" na madrugada, mas não trouxe nada útil.

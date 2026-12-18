@@ -1,6 +1,6 @@
 # O painel de preços parou de somar
 
-**De:** Rui, de BI
+**De:** Bianca, de Dados & BI
 
 > Depois que ligamos a coleta das páginas de produto, o painel de preços parou de
 > somar: ele reclama que o preço não é um número. O script é o chamados/j2.py.
