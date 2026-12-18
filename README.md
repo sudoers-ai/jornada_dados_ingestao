@@ -123,6 +123,10 @@ Aulas e artigos mais longos, para quem quer ir além da trilha.
 **Protocolos da conexão**
 
 - [Capítulo 2: As Rotas do Comércio e os Protocolos da Conexão](https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac) — artigo
+
+**A cadeia produtiva dos dados**
+
+- [Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital](https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705) — artigo
 <!-- videos:fim aprofundar -->
 
 ## Ajuda
