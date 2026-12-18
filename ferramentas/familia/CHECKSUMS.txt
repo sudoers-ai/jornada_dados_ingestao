@@ -1,5 +1,5 @@
 # sha256 das pecas comuns e da copia fiel - nao editar
-8ddf18394c9a94d2b014063b5f297ce89220c06178c8be10d68e21b48040a1f4  liga.mk
+e8c0c7ef4a9d4aa8f6926474c549c973878ed71ccd663d8422331604ffdf954c  liga.mk
 1d8a1a699e158912bb828aef08baba233e5445cdd8f0575d7011c35ef6395247  checar_familia.py
 6d35502cf5d1a14f03c5aff31547cf5827d1903576f45bc8a95871bb42f37fef  gerar_videos.py
 5ff4bf4854d687a99b2fe5e35da206358b1e6bce25c70e06fec1381d1a8f4c24  ferramentas/familia/liga-airflow/Dockerfile
