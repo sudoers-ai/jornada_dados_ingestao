@@ -136,7 +136,13 @@ testar-docs: ## (manutencao) sentinela da familia + videos + links, comandos mak
 	@$(MAKE) --no-print-directory conferir-videos
 
 # -------------------------------------------------------- provas (publico/privado)
-testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@[ "$$CI" = "true" ] || [ "$$SIM" = "1" ] || { \
+	  echo ""; \
+	  echo "  Este teste apaga a sua coleta (dados/coleta.db)."; \
+	  echo "  Para rodar mesmo assim: SIM=1 make testar-sem-solucao"; \
+	  echo ""; exit 1; }
+	@$(MAKE) --no-print-directory subir
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_trilha.py --so-reprova
 	@$(PY) tests/testar_cenarios.py
