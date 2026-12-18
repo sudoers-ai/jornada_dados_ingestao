@@ -1,0 +1,60 @@
+# ==========================================================================
+# Liga Sudoers - Ingestao e coleta de dados
+#
+#   loja      uma loja falsa (paginas HTML e uma API), determinista e LOCAL
+#   coletor   onde voce roda os seus coletores em Python (requests + BeautifulSoup)
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo nem da internet.
+# A coleta sempre bate na loja local; nada sai para fora.
+# As portas so ficam visiveis na sua maquina (127.0.0.1).
+# ==========================================================================
+name: jornada_dados_ingestao
+
+services:
+
+  loja:
+    build: ./ferramentas
+    image: jornada_dados_ingestao/ferramentas
+    container_name: jornada_dados_ingestao_loja
+    environment:
+      TZ: America/Sao_Paulo
+      PYTHONPATH: /app
+    command: python -m loja
+    ports:
+      - "127.0.0.1:${PORTA_LOJA:-9360}:8000"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/produtos?pagina=1')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [ingestao_net]
+
+  coletor:
+    image: jornada_dados_ingestao/ferramentas
+    container_name: jornada_dados_ingestao_coletor
+    # roda com o SEU usuario: os arquivos que voce salvar continuam seus
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PYTHONPATH: /app
+      LOJA_URL: http://loja:8000
+    command: sleep infinity
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      loja:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests, bs4"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [ingestao_net]
+
+networks:
+  ingestao_net:
+    name: jornada_dados_ingestao_net

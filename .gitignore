@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+
+# a coleta e os arquivos do aluno ficam fora do git
+dados/
+.cenarios.json
+chamados/
