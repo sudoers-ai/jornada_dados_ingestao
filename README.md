@@ -112,11 +112,11 @@ Cortes rápidos que ajudam no dia a dia da coleta.
 
 Aulas mais longas, para quem quer ir além da trilha.
 
-**Ingestao na industria**
+**Ingestão na indústria**
 
 - [Databricks Ingestion - MLOps](https://www.youtube.com/watch?v=3pznlvdPDis)
 
-**Onde os dados coletados vao parar**
+**Onde os dados coletados vão parar**
 
 - [Curso Data Lake para engenheiro de Dados](https://www.youtube.com/watch?v=mqGvqTOYmkI)
 <!-- videos:fim aprofundar -->
