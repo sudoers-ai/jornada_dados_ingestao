@@ -8,12 +8,13 @@ curso_readme: README.md
 etapas_glob: trilha/*/README.md
 chamados_path: cenarios/{c}/chamado.md
 
-# Videos por etapa (o N e a etapa; etapa sem video so nao aparece aqui).
+# Videos por etapa. A chave e o nome da pasta da etapa (recomendado: nao
+# escorrega ao inserir uma etapa no meio da trilha); o numero N ainda vale.
 # As etapas 1 a 4 nao tem video dedicado no catalogo deste canal ainda.
 etapas:
-  5:
+  05_proveniencia:
     - kWVAAT_fgEs
-  6:
+  06_incremental:
     - mx1U1QcI9pk
 
 # Um corte por chamado do Junior, que conversa com o problema do chamado.
@@ -26,6 +27,8 @@ chamados:
     - xqwtyWzLCPk
 
 # Cortes de apoio para o dia a dia da coleta, agrupados por tema.
+# Curso de coleta: a intro fala de coleta (sem o campo, o texto e generico).
+apoio_intro: "Cortes rápidos que ajudam no dia a dia da coleta."
 apoio:
   O que faz um engenheiro de dados:
     - YoMq30qhiK8
