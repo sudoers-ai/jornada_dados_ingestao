@@ -1,11 +1,11 @@
 # A categoria veio em branco
 
-**De:** Marina, do time de Catalogo
+**De:** Marina, do time de Catálogo
 
-> Na ultima coleta, a coluna de categoria ficou toda vazia. Sem ela nao da para
-> agrupar os produtos. O script e o chamados/j3.py.
+> Na última coleta, a coluna de categoria ficou toda vazia. Sem ela não dá para
+> agrupar os produtos. O script é o chamados/j3.py.
 
-**Esta resolvido quando:** todo produto tem a categoria preenchida, e ela bate
+**Está resolvido quando:** todo produto tem a categoria preenchida, e ela bate
 com a da loja.
 
 ## Como resolver

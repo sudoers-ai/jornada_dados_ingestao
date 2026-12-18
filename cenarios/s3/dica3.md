@@ -1,5 +1,5 @@
-**Dica 3: como resolver.** A decisao aqui nao e adivinhar o preco: e parar de
-gravar lixo. Quando `.preco` nao existir, NAO adicione aquele produto aos bons;
+**Dica 3: como resolver.** A decisão aqui não é adivinhar o preço: é parar de
+gravar lixo. Quando `.preco` não existir, NÃO adicione aquele produto aos bons;
 junte o id em `mudaram` e grave essa lista com
-`salvar_chamado("chamado_s3_mudou", mudaram)`. Entregue so os que vieram certos.
-Assim alguem olha as 12 antes de o preco errado chegar a diretoria.
+`salvar_chamado("chamado_s3_mudou", mudaram)`. Entregue só os que vieram certos.
+Assim alguém olha as 12 antes de o preço errado chegar à diretoria.

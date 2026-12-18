@@ -16,7 +16,7 @@ Cada chamado e uma pasta em cenarios/<c>/:
     cenario.py            abrir(), desfazer() e conferir(aberto_em). O conferir
                           devolve [(ok, texto)]. Recusa("...") quando falta um pre-requisito.
 
-O repositorio nao sabe de moedas: o relogio e as moedas sao do app (Jornada).
+O repositorio nao sabe de tokens: o relogio e os tokens de conhecimento sao do app (Jornada).
 O estado fica em .cenarios.json e dados/chamados.db (os dois fora do git).
 """
 import datetime

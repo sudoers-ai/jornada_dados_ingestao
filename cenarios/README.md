@@ -24,27 +24,27 @@ O motor é `liga/cenarios.py` (Python, no container do coletor), o mesmo desenho
 * **Só vale com o chamado aberto:** o `conferir` recusa quando o problema não foi criado.
 * **A conferência refaz a conta** contra a loja, por números exatos.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
-* **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
+* **O repositório não sabe de tokens.** O relógio, o preço das dicas e os tokens de conhecimento são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
 ## Os nove chamados
 
-| | O chamado | O que há por trás | Está resolvido quando |
-|---|---|---|---|
-| 🟢 j1 | "Faltam produtos na coleta" | a paginação para uma página antes do fim | a coleta traz todos, sem repetir |
-| 🟢 j2 | "O painel de preços parou de somar" | o preço foi gravado como texto ("R$ ...") | o preço é número e bate com a loja |
-| 🟢 j3 | "A categoria veio em branco" | o seletor da categoria está errado (`.cat`) | toda categoria preenchida e certa |
-| 🟡 p1 | "Todos os preços vieram zerados" | pede a página num caminho errado (404) e grava 0 sem olhar o status | o preço de cada produto é número > 0 e bate com a loja |
-| 🟡 p2 | "A página mudou e os preços sumiram" | no layout novo (/v2) algumas páginas moveram o preço de `.preco` para `.valor` | nenhum preço zerado, todos batem com a loja |
-| 🟡 p3 | "O reajuste de hoje não apareceu no painel" | carrega só o catálogo de ontem e não aplica `/api/alteracoes` | todo preço bate com a loja de hoje |
-| 🔴 s1 | "O parceiro bloqueou o nosso robô" | dispara em rajada e perde a página no 429 | os 30 produtos vêm, zero recusas, e o coletor registra os pedidos |
-| 🔴 s2 | "A coleta da madrugada está insustentável" | refaz tudo abrindo a ficha de cada produto | catálogo igual ao de hoje em no máximo 20 pedidos |
-| 🔴 s3 | "A página mudou de novo, e ninguém viu" | grava 0 quando não acha o preço e não avisa | entrega os bons, não grava zerado, e lista as 12 páginas que mudaram |
+| | O chamado | Quem pediu |
+|---|---|---|
+| 🟢 j1 | "Faltam produtos na coleta" | Marina, do Catálogo |
+| 🟢 j2 | "O painel de preços parou de somar" | Rui, de BI |
+| 🟢 j3 | "A categoria veio em branco" | Marina, do Catálogo |
+| 🟡 p1 | "Todos os preços vieram zerados" | Rui, de BI |
+| 🟡 p2 | "A página mudou e os preços sumiram" | Marina, do Catálogo |
+| 🟡 p3 | "O reajuste de hoje não apareceu no painel" | Rui, de BI |
+| 🔴 s1 | "O parceiro bloqueou o nosso robô" | Marina, do Catálogo |
+| 🔴 s2 | "A coleta da madrugada está insustentável" | Rui, de BI |
+| 🔴 s3 | "A página mudou de novo, e ninguém viu" | Renata, da Diretoria |
 
 Os nove chamados estão prontos, no mesmo formato. Cada um é uma pasta `cenarios/<c>/` com os quatro arquivos
-acima e três dicas. O Pleno pede diagnóstico (achar a causa); o Sênior pede decisão e um número (o ritmo, a
-quantidade de pedidos, as páginas a separar). Os chamados s1 e s2 começam a coleta com `reiniciar_loja()` e
-guardam o que a loja contou numa tabela `chamado_<c>_exec`.
+acima e três dicas. O Júnior pede o conserto; o Pleno pede o diagnóstico; o Sênior pede uma decisão e um
+número. Os chamados s1 e s2 começam a coleta com `reiniciar_loja()` e guardam o que a loja contou numa
+tabela `chamado_<c>_exec`.
 
 ## Testar
 
