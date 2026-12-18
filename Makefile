@@ -1,0 +1,123 @@
+# ==========================================================================
+# Liga Sudoers - Ingestao e coleta de dados - atalhos
+#
+#   make ajuda      lista tudo
+#
+# Todo `make` corresponde a comandos `docker` (veja docs/comandos.md).
+# ==========================================================================
+.DEFAULT_GOAL := ajuda
+SHELL := /bin/bash
+DC    := docker compose
+PY    := $(DC) exec -T coletor python
+
+# os containers rodam com o seu usuario (os arquivos que voce salvar ficam seus)
+export UID := $(shell id -u)
+export GID := $(shell id -g)
+
+$(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
+-include .env
+export PORTA_LOJA
+
+.PHONY: ajuda verificar subir status derruba limpar logs consertar diagnostico \
+        enderecos conferir progresso gabarito coletar rodar recomecar \
+        cenario dica cenarios testar-trilha testar-cenarios testar-docs
+
+ajuda:  ## mostra esta ajuda
+	@echo ""
+	@echo "  Liga Sudoers - Ingestao e coleta de dados"
+	@echo "  ---------------------------------------------------------------"
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-16s\033[0m %s\n", $$1, $$2}'
+	@echo ""
+
+# ---------------------------------------------------------------- ambiente
+verificar:   ## confere Docker, porta e memoria ANTES de subir
+	@bash scripts/verificar.sh
+
+subir:       ## sobe a loja falsa e o coletor
+	$(DC) build
+	$(DC) up -d
+	@echo "aguardando os containers ficarem prontos..."
+	@bash scripts/esperar.sh
+	@$(MAKE) --no-print-directory enderecos
+	@echo "  Continue em trilha/01_http_e_a_api/README.md"
+	@echo ""
+
+status:      ## onde eu parei? os servicos e o seu placar
+	@bash scripts/status.sh
+
+enderecos:   ## mostra o endereco da loja para abrir no navegador
+	@echo ""
+	@echo "  Loja falsa   http://localhost:$${PORTA_LOJA:-9360}"
+	@echo "  API da loja  http://localhost:$${PORTA_LOJA:-9360}/api/produtos"
+	@echo ""
+
+derruba:     ## para os containers (MANTEM a sua coleta e o seu trabalho)
+	$(DC) down
+
+limpar:      ## para tudo e apaga os containers (a sua coleta em dados/ continua)
+	@SIM=$(SIM) bash scripts/limpar.sh
+
+logs:        ## segue os logs de um servico (make logs s=loja)
+	$(DC) logs -f $(s)
+
+consertar:   ## recria os containers (NAO apaga nada)
+	$(DC) up -d --force-recreate
+	@bash scripts/esperar.sh
+
+diagnostico: ## junta tudo que o instrutor precisa para te ajudar
+	@bash scripts/diagnostico.sh
+
+# ---------------------------------------------------------------- coleta e provas
+coletar:     ## roda o SEU coletor de uma etapa (make coletar e=1)
+	@test -n "$(e)" || (echo "uso: make coletar e=<numero da etapa>" && exit 1)
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.rodar_etapa $(e)
+
+conferir:    ## confere uma etapa (make conferir e=1), todas (make conferir) ou um chamado (make conferir c=j1)
+	@bash scripts/esperar.sh
+	@if [ -n "$(c)" ]; then $(PY) -m liga.cenarios conferir "$(c)"; else $(PY) -m liga.conferir $(e); fi
+
+progresso:   ## o seu placar na trilha
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.progresso
+
+gabarito:    ## roda por voce o coletor de referencia de uma etapa (make gabarito e=1)
+	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.gabarito $(e)
+
+recomecar:   ## apaga a SUA coleta (dados/) para refazer a trilha do zero
+	@rm -f dados/coleta.db dados/chamados.db
+	@echo "coleta apagada. Comece de novo pela etapa 1."
+
+rodar:       ## roda um arquivo .py no coletor (make rodar f=chamados/j1.py)
+	@test -n "$(f)" || (echo "uso: make rodar f=chamados/j1.py" && exit 1)
+	@bash scripts/esperar.sh
+	@$(PY) -c "import runpy; runpy.run_path('$(f)', run_name='__main__')"
+
+# ---------------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos)" && exit 1)
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.cenarios abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@$(PY) -m liga.cenarios dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@$(PY) -m liga.cenarios listar
+
+# -------------------------------------------------------------- manutencao
+testar-trilha: ## (manutencao) roda todos os coletores de referencia, em ordem, e confere
+	@bash scripts/esperar.sh
+	@$(PY) tests/testar_trilha.py $(args)
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
+	@$(PY) tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
+
+testar-docs: ## (manutencao) confere links internos, comandos make e etapas da documentacao
+	@python3 tests/conferir_docs.py
