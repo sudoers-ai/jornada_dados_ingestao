@@ -1,7 +1,8 @@
 # Liga Sudoers — Ingestão e coleta de dados
+<!-- JORNADA_NOME: pendente -->
 
-> Web crawling & data ingestion · MBA Data Engineering · disciplina autocontida,
-> 100% Docker. Você não instala nada na máquina além do Docker.
+> Web crawling & data ingestion · parte da **Jornada de Dados** · disciplina
+> autocontida, 100% Docker. Você não instala nada na máquina além do Docker.
 
 A Liga quer acompanhar o preço dos concorrentes. O primeiro robô derrubou o site
 de um parceiro. Nesta disciplina você aprende a coletar dados da web **com
@@ -75,7 +76,7 @@ make cenario c=j1        # abre o primeiro
 make conferir c=j1       # resolveu?
 ```
 
-## 📺 Antes de começar, se Python é novo para você
+## 📺 Recursos complementares
 
 Esta disciplina é toda em Python. Se você está começando, o canal tem o
 [Curso Python para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3kGMyVbxtoaioFqmJd4mgHP) (opcional). A coleta em si —
