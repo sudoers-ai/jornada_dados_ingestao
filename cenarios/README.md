@@ -39,7 +39,7 @@ O motor é `liga/cenarios.py` (Python, no container do coletor), o mesmo desenho
 | 🟡 p3 | "O reajuste de hoje não apareceu no painel" | Bianca, de Dados & BI |
 | 🔴 s1 | "O parceiro bloqueou o nosso robô" | Gabriela, de Governança |
 | 🔴 s2 | "A coleta da madrugada está insustentável" | Bianca, de Dados & BI |
-| 🔴 s3 | "A página mudou de novo, e ninguém viu" | Teresa, da Diretoria |
+| 🔴 s3 | "A página mudou de novo, e ninguém viu" | Teresa, diretora de Operações |
 
 Os nove chamados estão prontos, no mesmo formato. Cada um é uma pasta `cenarios/<c>/` com os quatro arquivos
 acima e três dicas. O Júnior pede o conserto; o Pleno pede o diagnóstico; o Sênior pede uma decisão e um
