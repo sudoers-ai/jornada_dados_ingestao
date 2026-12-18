@@ -9,5 +9,3 @@ o estado que a conferencia olha.
 """
 from liga.comum import (LOJA, COLETOR_VERSAO, sessao, salvar, ler, conexao,   # noqa: F401
                         reiniciar_loja, estatisticas_loja)
-from liga.conferir import conferir, conferiu                                   # noqa: F401
-from liga.progresso import progresso                                           # noqa: F401
