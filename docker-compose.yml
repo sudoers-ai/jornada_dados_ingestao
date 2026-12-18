@@ -57,9 +57,12 @@ services:
       TZ: America/Sao_Paulo
       PYTHONPATH: /app
       LOJA_URL: http://loja:8000
+      MOMENTO: ${MOMENTO}
+      LIGA_MOMENTO_DIR: /momento
     command: sleep infinity
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
     depends_on:
       loja:
