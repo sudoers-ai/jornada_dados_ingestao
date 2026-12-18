@@ -18,22 +18,31 @@ de verdade nem acessa a internet durante a trilha.
 | **loja** | uma loja falsa (páginas HTML e uma API), determinística e local |
 | **coletor** | onde você roda os seus coletores em Python (requests + BeautifulSoup) |
 
-A loja é **determinística** (semente fixa): os produtos, os preços e as mudanças
-são os mesmos em qualquer máquina. É isso que faz a conferência ser por números
-exatos.
+A loja é **determinística**: os 200 produtos vêm do **momento** congelado da Liga
+(o universo da Liga Sudoers, o mesmo de todas as disciplinas) e os preços e as
+mudanças são os mesmos em qualquer máquina. É isso que faz a conferência ser por
+números exatos. A loja só lê o momento; nunca o altera.
 
-## Começando
+## Instalar
 
 > **No Windows?** Primeiro o guia [docs/windows.md](docs/windows.md) (WSL2). O
 > resto é igual.
 
+Você não instala nada na máquina além do **Docker**. As ferramentas (Python,
+requests, BeautifulSoup) e o catálogo da loja vêm prontos nas imagens da Jornada,
+travadas em `liga.versao`.
+
 ```bash
 make verificar     # confere Docker, porta e memória
+make instalar      # baixa as imagens da Jornada (uma vez)
 make subir         # sobe a loja e o coletor
 make status        # onde eu parei?
 ```
 
 A loja abre em **http://localhost:9360**. Depois, siga a trilha, etapa por etapa.
+
+**Requisitos:** Docker; cerca de **2 GB de disco** (imagens + catálogo) e **1 GB
+de memória** livre. A coleta é leve: dois contêineres pequenos.
 
 ## A trilha
 
