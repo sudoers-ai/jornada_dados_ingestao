@@ -110,7 +110,7 @@ Cortes rápidos que ajudam no dia a dia da coleta.
 <!-- videos:inicio aprofundar -->
 ## Para aprofundar
 
-Aulas mais longas, para quem quer ir além da trilha.
+Aulas e artigos mais longos, para quem quer ir além da trilha.
 
 **Ingestão na indústria**
 
@@ -119,6 +119,10 @@ Aulas mais longas, para quem quer ir além da trilha.
 **Onde os dados coletados vão parar**
 
 - [Curso Data Lake para engenheiro de Dados](https://www.youtube.com/watch?v=mqGvqTOYmkI)
+
+**Protocolos da conexão**
+
+- [Capítulo 2: As Rotas do Comércio e os Protocolos da Conexão](https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac) — artigo
 <!-- videos:fim aprofundar -->
 
 ## Ajuda
