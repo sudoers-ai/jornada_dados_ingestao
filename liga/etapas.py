@@ -12,7 +12,7 @@ ETAPAS = [
 
 
 def pasta(n):
-    return "trilha/%s" % ETAPAS[n - 1][1]
+    return "trilha/%s" % ETAPAS[n - 1][2]
 
 
 def arquivo_aluno(n):
