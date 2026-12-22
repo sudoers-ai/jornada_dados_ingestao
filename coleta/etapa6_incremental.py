@@ -7,6 +7,7 @@ Este e o SEU arquivo. Complete a funcao coletar() onde diz "Sua vez" e rode:
     make coletar e=6      (roda este arquivo)
     make conferir e=6     (confere o que voce coletou)
 
+Travou? make gabarito e=6 roda o coletor de referencia (gabarito/).
 """
 import datetime
 

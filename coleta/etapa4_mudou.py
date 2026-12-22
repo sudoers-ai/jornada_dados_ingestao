@@ -7,6 +7,7 @@ Este e o SEU arquivo. Complete a funcao coletar() onde diz "Sua vez" e rode:
     make coletar e=4      (roda este arquivo)
     make conferir e=4     (confere o que voce coletou)
 
+Travou? make gabarito e=4 roda o coletor de referencia (gabarito/).
 """
 from bs4 import BeautifulSoup
 
