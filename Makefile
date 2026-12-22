@@ -30,7 +30,7 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 export PORTA_LOJA
 
 .PHONY: ajuda verificar instalar subir status derruba limpar logs consertar diagnostico \
-        enderecos conferir progresso gabarito coletar rodar recomecar \
+        enderecos conferir progresso coletar rodar recomecar \
         cenario dica cenarios testar-trilha testar-cenarios testar-docs \
         testar-sem-solucao testar-com-solucao
 
@@ -93,11 +93,6 @@ progresso:   ## o seu placar na trilha
 	@bash scripts/esperar.sh
 	@$(PY) -m liga.progresso
 
-gabarito:    ## roda por voce o coletor de referencia de uma etapa (make gabarito e=1)
-	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
-	@bash scripts/esperar.sh
-	@$(PY) -m liga.gabarito $(e)
-
 recomecar:   ## apaga a SUA coleta (dados/) para refazer a trilha do zero
 	@rm -f dados/coleta.db dados/chamados.db
 	@echo "coleta apagada. Comece de novo pela etapa 1."
@@ -121,7 +116,7 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 	@$(PY) -m liga.cenarios listar
 
 # -------------------------------------------------------------- manutencao
-testar-trilha: ## (manutencao) roda todos os coletores de referencia, em ordem, e confere
+testar-trilha: ## (manutencao) confere a trilha inteira (completa so via testar-com-solucao)
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_trilha.py $(args)
 
@@ -152,6 +147,6 @@ testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as e
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh
-	@$(PY) tests/testar_trilha.py
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(PY) tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(PY) tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r

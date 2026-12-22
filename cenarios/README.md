@@ -20,7 +20,7 @@ O motor é `liga/cenarios.py` (Python, no container do coletor), o mesmo desenho
 
 ## As regras
 
-* **Nenhum atalho resolve.** O `make gabarito` e a trilha não fecham chamado: cada um usa a sua própria tabela.
+* **Nenhum atalho resolve.** A trilha não fecha chamado: cada um usa a sua própria tabela.
 * **Só vale com o chamado aberto:** o `conferir` recusa quando o problema não foi criado.
 * **A conferência refaz a conta** contra a loja, por números exatos.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.

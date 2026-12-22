@@ -7,7 +7,6 @@ Este e o SEU arquivo. Complete a funcao coletar() onde diz "Sua vez" e rode:
     make coletar e=1      (roda este arquivo)
     make conferir e=1     (confere o que voce coletou)
 
-Travou? make gabarito e=1 roda o coletor de referencia (gabarito/).
 """
 from liga import LOJA, salvar, sessao
 

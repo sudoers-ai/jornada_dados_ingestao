@@ -12,7 +12,6 @@ Todo `make` é um atalho para um comando `docker`. O que cada um faz:
 | `make status` | o estado dos containers e o seu placar na trilha |
 | `make coletar e=N` | roda `coleta/etapaN_*.py` dentro do container `coletor` |
 | `make conferir e=N` | roda `liga.conferir` para a etapa N (ou todas) |
-| `make gabarito e=N` | roda `gabarito/etapaN_*.py` por você |
 | `make progresso` | o seu placar (`liga.progresso`) |
 | `make rodar f=ARQ` | roda um arquivo `.py` no container (ex.: `chamados/j1.py`) |
 | `make cenario c=j1` | abre um chamado (`c=0` desfaz os abertos) |
@@ -27,7 +26,6 @@ Todo `make` é um atalho para um comando `docker`. O que cada um faz:
 Onde ficam as coisas:
 
 * `coleta/` — os **seus** coletores (a trilha)
-* `gabarito/` — os coletores de referência
 * `dados/coleta.db` — a sua coleta (fora do git)
 * `loja/` — a loja falsa (não precisa mexer)
 * `liga/` — as ferramentas da disciplina

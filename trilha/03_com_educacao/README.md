@@ -48,8 +48,9 @@ make conferir e=3
 ```
 
 Confere que o parceiro atendeu os seus pedidos e **não recusou nenhum** por
-excesso, e que `parceiro_produtos` tem o catálogo dele inteiro. Travou?
-`make gabarito e=3`.
+excesso, e que `parceiro_produtos` tem o catálogo dele inteiro.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=3` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 
