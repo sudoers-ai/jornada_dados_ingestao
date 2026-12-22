@@ -1,5 +1,6 @@
 # Liga Sudoers — Ingestão e coleta de dados
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «O robô que derrubou o parceiro».** Você coleta dados da web com cuidado: respeita o ritmo do servidor, guarda a origem de cada dado e traz só o que mudou.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ingestao) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Web crawling & data ingestion · parte da **Jornada de Dados** · disciplina
 > autocontida, 100% Docker. Você não instala nada na máquina além do Docker.
