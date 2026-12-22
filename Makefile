@@ -157,4 +157,4 @@ testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as e
 # atalho antigo, ainda citado em arquivos que o aluno ja tem: so avisa. Fica por ultimo.
 .PHONY: gabarito
 gabarito:
-	@echo "O gabarito não vem com o curso. Travou? Leia o Travou? do README."
+	@echo "O gabarito não vem com o curso. Travou? Leia a «Ajuda» do README."

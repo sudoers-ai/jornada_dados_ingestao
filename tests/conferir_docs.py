@@ -90,7 +90,7 @@ _ANTIGAS = {"coleta/%s.py" % _n: "Travou? make %s e=%d roda o coletor de referen
 # com um aviso e nada mais. O bloco tem de ser exatamente este e o ultimo do
 # arquivo (nada entra na receita); qualquer outra regra de gabarito reprova.
 _AVISO = ('\n.PHONY: gabarito\ngabarito:\n'
-          '\t@echo "O gabarito não vem com o curso. Travou? Leia o Travou? do README."\n')
+          '\t@echo "O gabarito não vem com o curso. Travou? Leia a «Ajuda» do README."\n')
 with open(os.path.join(RAIZ, "Makefile"), encoding="utf-8") as _fh:
     _regras = _fh.read()
 if not _regras.endswith(_AVISO):
@@ -112,6 +112,11 @@ for _pasta, _subs, _nomes in os.walk(RAIZ):
             with open(os.path.join(_pasta, _n), encoding="utf-8", errors="ignore") as _fh:
                 if "make " + _ALVO in _fh.read().replace(_ANTIGAS.get(_rel, ""), "", 1):
                     erros.append("%s: oferece make %s" % (_rel, _ALVO))
+
+# a secao que o aviso manda ler tem de existir no README
+if not re.search(r"^#{1,6} +%s *$" % re.search("«([^»]+)»", _AVISO).group(1),
+                 ler("README.md"), re.M):
+    erros.append("README.md: falta a secao que o aviso do Makefile manda ler")
 
 # a secao de ajuda que o «Travou?» manda ler tem de existir no curso
 _titulos, _citadas = set(), []
