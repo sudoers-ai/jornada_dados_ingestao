@@ -122,7 +122,8 @@ def _etapa3(rel):
     if _precisa_coletar(rel, 3, linhas):
         return
     try:
-        est = estatisticas_loja()
+        # o ritmo guardado com a coleta; sem ele (coleta antiga), os contadores da loja
+        est = (ler("parceiro_ritmo") or [estatisticas_loja()])[0]
     except Exception as e:      # noqa: BLE001
         rel.erro("nao consegui ler as estatisticas da loja: %s" % str(e).splitlines()[0][:100],
                  "a loja esta no ar? make status")
@@ -260,9 +261,14 @@ def conferiu(etapa=None, silencioso=True):
         print("\n".join(rel.linhas))
         print()
         if rel.pend:
+            print("%s   🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve.\n"
+                  "   Leia o «Quando dá errado» do curso, rode make conferir e=%d para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia\n"
+                  "   no privado ao entrar na Liga): cole essa saída e marque o Oráculo.\n"
+                  "   Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.%s"
+                  % (C, etapa, F))
+            print()
+            print("   %sRoteiro: %s/README.md%s" % (C, pasta(etapa), F))
             print("%s❌ %d pendencia(s) na etapa %d.%s Corrija e confira de novo." % (R, len(rel.pend), etapa, F))
-            print("   %sRoteiro: %s/README.md · Travou? make gabarito e=%d roda o coletor de referencia.%s"
-                  % (C, pasta(etapa), etapa, F))
         else:
             print("%s✅ Etapa %d concluida!%s" % (V, etapa, F))
         print()

@@ -39,8 +39,9 @@ make conferir e=5
 ```
 
 Confere que toda linha tem url, hora e versão, que a versão é a mesma em todas, e
-que, abrindo as urls coletadas, a loja devolve a página original. Travou?
-`make gabarito e=5`.
+que, abrindo as urls coletadas, a loja devolve a página original.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Quando dá errado» do curso, rode `make conferir e=5` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

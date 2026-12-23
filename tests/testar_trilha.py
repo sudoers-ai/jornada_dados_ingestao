@@ -17,7 +17,6 @@ sys.path.insert(0, RAIZ)
 from liga.comum import C, DB, F, R, V      # noqa: E402
 from liga.conferir import conferiu         # noqa: E402
 from liga.etapas import ETAPAS             # noqa: E402
-from liga.gabarito import aplicar          # noqa: E402
 
 
 def main():
@@ -31,6 +30,7 @@ def main():
         print("%s· a etapa %d reprova sem coleta (como esperado)%s" % (C, n, F))
         if so_reprova:
             continue
+        from liga.gabarito import aplicar  # so existe na prova privada
         if not aplicar(n, conferir_depois=True):
             print("%s❌ a etapa %d nao passou com o coletor de referencia%s" % (R, n, F))
             return 1

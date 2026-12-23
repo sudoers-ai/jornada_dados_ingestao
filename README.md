@@ -68,7 +68,6 @@ prova `make conferir e=N`.
 | `make status` | os serviços e o seu placar |
 | `make coletar e=N` | roda o **seu** coletor da etapa N |
 | `make conferir e=N` | confere a etapa N (ou `make conferir` para todas) |
-| `make gabarito e=N` | roda o coletor de referência (quando travar) |
 | `make progresso` | o seu placar na trilha |
 | `make cenarios` | os chamados do dia a dia |
 | `make derruba` | para os containers (mantém a sua coleta) |
