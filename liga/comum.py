@@ -61,9 +61,21 @@ def salvar(tabela, linhas):
                                                  ", ".join(["?"] * len(colunas))),
             [[_simples(l.get(c)) for c in colunas] for l in linhas])
         con.commit()
-        return len(linhas)
     finally:
         con.close()
+    if tabela == "parceiro_produtos":
+        _guardar_ritmo()
+    return len(linhas)
+
+
+def _guardar_ritmo():
+    """Os contadores da loja zeram quando o ambiente para (make derruba). O ritmo da
+    coleta do parceiro fica guardado junto dela, para a etapa 3 valer ao voltar."""
+    try:
+        contadores = [estatisticas_loja()]
+    except Exception:           # noqa: BLE001  sem resposta da loja, a conferencia pergunta a ela
+        contadores = []
+    salvar("parceiro_ritmo", contadores)
 
 
 def _simples(v):

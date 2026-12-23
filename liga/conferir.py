@@ -122,7 +122,8 @@ def _etapa3(rel):
     if _precisa_coletar(rel, 3, linhas):
         return
     try:
-        est = estatisticas_loja()
+        # o ritmo guardado com a coleta; sem ele (coleta antiga), os contadores da loja
+        est = (ler("parceiro_ritmo") or [estatisticas_loja()])[0]
     except Exception as e:      # noqa: BLE001
         rel.erro("nao consegui ler as estatisticas da loja: %s" % str(e).splitlines()[0][:100],
                  "a loja esta no ar? make status")
