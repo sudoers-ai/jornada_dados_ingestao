@@ -131,6 +131,7 @@ testar-docs: ## (manutencao) sentinela da familia + videos + links, comandos mak
 	@python3 tests/test_travou_antes.py
 	@python3 tests/test_arquivos_do_aluno.py
 	@python3 tests/test_aviso_gabarito.py
+	@python3 tests/test_voltar.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # -------------------------------------------------------- provas (publico/privado)
